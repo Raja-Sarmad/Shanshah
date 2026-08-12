@@ -1,16 +1,22 @@
-@import "tailwindcss";
+@font-face {
+  font-family: 'EaseDouble';
+  src: url('/fonts/EaseDouble.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @layer base {
   body {
-    font-family: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'EaseDouble', var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: #ffffff;
     color: #000000;
     overflow-x: hidden;
   }
 }
 
-.font-jakarta {
-  font-family: var(--font-jakarta), sans-serif;
+.font-easedouble {
+  font-family: 'EaseDouble', var(--font-jakarta), sans-serif;
 }
 
 /* Custom neon color helper */
