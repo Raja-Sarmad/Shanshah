@@ -42,13 +42,13 @@ export default function TextRevealSection() {
 
     if (!container || words.length === 0) return;
 
-    // Timeline for slow, ultra-smooth scroll-driven upward word reveal
+    // Snappy & responsive scroll-driven word reveal
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: container,
         start: "top top",
-        end: "+=550%", // Longer scroll distance for slow, gradual reveal
-        scrub: 1.2, // Butter-smooth scrub physics
+        end: "+=180%", // Snappy scroll distance
+        scrub: 0.5, // Responsive scrub physics
         pin: true,
       },
     });
@@ -57,18 +57,18 @@ export default function TextRevealSection() {
     tl.fromTo(
       words,
       {
-        opacity: 0.1,
-        filter: "blur(18px)",
-        y: 85, // Starts lower down for upward movement on scroll
-        scale: 0.92,
+        opacity: 0.12,
+        filter: "blur(14px)",
+        y: 40,
+        scale: 0.95,
       },
       {
         opacity: 1,
         filter: "blur(0px)",
-        y: 0, // Slides smoothly up to resting position
+        y: 0,
         scale: 1,
-        stagger: 0.22,
-        duration: 4,
+        stagger: 0.1,
+        duration: 1.5,
         ease: "power2.out",
       }
     );
@@ -79,17 +79,17 @@ export default function TextRevealSection() {
         bio,
         {
           opacity: 0,
-          y: 50,
-          filter: "blur(8px)",
+          y: 30,
+          filter: "blur(6px)",
         },
         {
           opacity: 1,
           y: 0,
           filter: "blur(0px)",
-          duration: 1.5,
+          duration: 0.8,
           ease: "power2.out",
         },
-        "-=0.5"
+        "-=0.3"
       );
     }
 
@@ -101,18 +101,18 @@ export default function TextRevealSection() {
   return (
     <section
       ref={containerRef}
-      className="relative z-30 w-full min-h-screen bg-white text-black py-24 sm:py-32 px-6 sm:px-12 flex flex-col items-center justify-center overflow-hidden select-none"
+      className="relative z-30 w-full min-h-screen bg-white text-black py-20 sm:py-28 px-4 sm:px-8 md:px-12 flex flex-col items-center justify-center overflow-hidden select-none"
     >
       <div className="max-w-5xl mx-auto flex flex-col items-center text-center">
-        {/* Slightly reduced, compact font size headline */}
-        <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-black tracking-tighter leading-[1.0] text-center flex flex-wrap justify-center gap-x-3 sm:gap-x-5 gap-y-2 sm:gap-y-3">
+        {/* Fully responsive headline typography */}
+        <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[5rem] font-black tracking-tighter leading-[1.05] text-center flex flex-wrap justify-center gap-x-2 sm:gap-x-4 gap-y-1.5 sm:gap-y-2.5">
           {headlineWords.map((word, index) => (
             <span
               key={index}
               ref={(el) => {
                 wordsRef.current[index] = el;
               }}
-              className="inline-block transition-all duration-300 origin-bottom"
+              className="inline-block transition-all duration-200 origin-bottom"
             >
               {word}
             </span>
@@ -122,7 +122,7 @@ export default function TextRevealSection() {
         {/* Subheading / Bio Paragraph */}
         <p
           ref={bioRef}
-          className="mt-12 sm:mt-16 max-w-3xl text-lg sm:text-xl md:text-2xl font-medium text-black/80 leading-relaxed text-center"
+          className="mt-10 sm:mt-14 max-w-3xl text-base sm:text-lg md:text-xl font-medium text-black/80 leading-relaxed text-center px-2"
         >
           I&apos;m also the founder of{" "}
           <strong className="font-extrabold text-black">Roar Games</strong>,

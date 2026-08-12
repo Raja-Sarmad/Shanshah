@@ -54,25 +54,25 @@ export default function HeroScrollSection({
 
     if (!container || !videoWrap) return;
 
-    // Timeline for full pinned animation lifecycle (Open -> Fullscreen -> List -> Close -> Next Section)
+    // Timeline for responsive pinned animation sequence
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: container,
         start: "top top",
-        end: "+=550%",
-        scrub: 0.8,
+        end: "+=320%", // Calibrated scroll distance
+        scrub: 0.6,
         pin: true,
         onUpdate: (self) => {
           // Navbar text color switching
-          if (self.progress > 0.12 && self.progress < 0.88) {
+          if (self.progress > 0.15 && self.progress < 0.85) {
             setNavTextColor("text-white");
           } else {
             setNavTextColor("text-black");
           }
 
           // Active item calculation as user scrolls through works list
-          if (self.progress > 0.25 && self.progress < 0.7) {
-            const listProgress = (self.progress - 0.25) / 0.45;
+          if (self.progress > 0.28 && self.progress < 0.72) {
+            const listProgress = (self.progress - 0.28) / 0.44;
             const calculatedIdx = Math.min(
               projects.length - 1,
               Math.max(0, Math.floor(listProgress * projects.length))
@@ -88,17 +88,17 @@ export default function HeroScrollSection({
       container,
       {
         backgroundColor: "#080808",
-        duration: 1.5,
+        duration: 1.2,
         ease: "power2.inOut",
       },
-      0.5
+      0.3
     );
 
     // --- PHASE 1: Hero Text Fade Out & Video Expand to Fullscreen ---
     tl.to(
       leftCol,
       {
-        x: -220,
+        x: -180,
         opacity: 0,
         ease: "power2.inOut",
         duration: 1,
@@ -109,7 +109,7 @@ export default function HeroScrollSection({
     tl.to(
       rightCol,
       {
-        x: 220,
+        x: 180,
         opacity: 0,
         ease: "power2.inOut",
         duration: 1,
@@ -121,13 +121,13 @@ export default function HeroScrollSection({
       scrollInd,
       {
         opacity: 0,
-        y: 40,
+        y: 30,
         duration: 0.5,
       },
       0
     );
 
-    // Video card expands to 100vw x 100vh fullscreen
+    // Video card expands smoothly to 100vw x 100vh
     tl.to(
       videoWrap,
       {
@@ -135,7 +135,7 @@ export default function HeroScrollSection({
         height: "100vh",
         borderRadius: "0px",
         ease: "power2.inOut",
-        duration: 2,
+        duration: 1.8,
       },
       0
     );
@@ -145,9 +145,9 @@ export default function HeroScrollSection({
       darkOverlay,
       {
         opacity: 0.5,
-        duration: 1,
+        duration: 0.8,
       },
-      1
+      0.8
     );
 
     // --- PHASE 2: Works List Enters from Off-Screen Bottom ---
@@ -161,10 +161,10 @@ export default function HeroScrollSection({
         {
           opacity: 1,
           y: 0,
-          duration: 2.5,
+          duration: 2,
           ease: "power2.out",
         },
-        1.5
+        1.2
       );
 
       // --- PHASE 3: Works List Moves Up & Fades Out ---
@@ -172,11 +172,11 @@ export default function HeroScrollSection({
         worksContainer,
         {
           opacity: 0,
-          y: -120,
-          duration: 1.5,
+          y: -100,
+          duration: 1.2,
           ease: "power2.in",
         },
-        4.2
+        3.2
       );
     }
 
@@ -184,24 +184,24 @@ export default function HeroScrollSection({
     tl.to(
       videoWrap,
       {
-        width: "320px",
-        height: "460px",
-        borderRadius: "40px",
+        width: "300px",
+        height: "440px",
+        borderRadius: "36px",
         opacity: 0,
-        scale: 0.85,
+        scale: 0.88,
         ease: "power2.inOut",
-        duration: 1.8,
+        duration: 1.5,
       },
-      4.5
+      3.4
     );
 
     tl.to(
       darkOverlay,
       {
         opacity: 0.95,
-        duration: 1.5,
+        duration: 1.2,
       },
-      4.5
+      3.4
     );
 
     return () => {
@@ -222,15 +222,15 @@ export default function HeroScrollSection({
         {/* Expanded Center Video Container */}
         <div
           ref={videoWrapperRef}
-          className="absolute z-10 w-[260px] sm:w-[290px] md:w-[310px] h-[440px] sm:h-[480px] rounded-[40px] overflow-hidden shadow-2xl transition-all duration-300 ease-out bg-black flex items-center justify-center"
+          className="absolute z-10 w-[240px] sm:w-[280px] md:w-[310px] h-[400px] sm:h-[460px] rounded-[36px] overflow-hidden shadow-2xl transition-all duration-300 ease-out bg-black flex items-center justify-center transform-gpu will-change-transform"
         >
-          {/* Public /hero.mp4 Video Background */}
+          {/* Public /hero.mp4 Crisp Video Background */}
           <video
             autoPlay
             loop
             muted
             playsInline
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover transform-gpu scale-[1.001] will-change-transform"
           >
             <source src={videoSrc} type="video/mp4" />
             <source src="/hero.mp4" type="video/mp4" />
@@ -245,7 +245,7 @@ export default function HeroScrollSection({
           {/* Left-Side Works Stacked List (Enters from bottom on scroll) */}
           <div
             ref={worksContainerRef}
-            className="absolute bottom-6 sm:bottom-10 left-6 sm:left-12 md:left-16 z-30 opacity-0 pointer-events-auto flex flex-col items-start gap-1.5 sm:gap-2 max-w-3xl select-none"
+            className="absolute bottom-6 sm:bottom-10 left-4 sm:left-10 md:left-16 z-30 opacity-0 pointer-events-auto flex flex-col items-start gap-1.5 sm:gap-2 max-w-3xl select-none"
           >
             {projects.map((item, idx) => {
               const isSelected = currentActive === idx;
@@ -258,19 +258,19 @@ export default function HeroScrollSection({
                   }}
                   onMouseEnter={() => setHoveredIndex(idx)}
                   onMouseLeave={() => setHoveredIndex(null)}
-                  className="relative group cursor-pointer transition-all duration-300 transform origin-left py-0.5 flex items-center gap-3"
+                  className="relative group cursor-pointer transition-all duration-300 transform origin-left py-0.5 flex items-center gap-2 sm:gap-3"
                 >
                   {/* Neon Green CG Overlay Accent */}
                   {item.hasCG && (
-                    <DoodleCGOverlay className="absolute -top-7 left-28 sm:left-40 w-28 sm:w-36 h-auto z-40 transform -rotate-12 pointer-events-none" />
+                    <DoodleCGOverlay className="absolute -top-6 left-20 sm:left-36 w-24 sm:w-36 h-auto z-40 transform -rotate-12 pointer-events-none" />
                   )}
 
                   {/* Active/Hovered item turns into white blob badge + VIEW PROJECT button */}
-                  <div className="relative flex items-center gap-3 flex-wrap sm:flex-nowrap">
+                  <div className="relative flex items-center gap-2 sm:gap-3 flex-wrap sm:flex-nowrap">
                     <h2
-                      className={`text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter transition-all duration-300 ${
+                      className={`text-3xl sm:text-5xl md:text-7xl font-black tracking-tighter transition-all duration-300 ${
                         isSelected
-                          ? "text-black bg-white px-5 sm:px-7 py-1.5 rounded-[3rem] shadow-2xl inline-block transform -rotate-1"
+                          ? "text-black bg-white px-4 sm:px-7 py-1 sm:py-1.5 rounded-[3rem] shadow-2xl inline-block transform -rotate-1"
                           : "text-white/40 hover:text-white/90"
                       }`}
                     >
@@ -279,9 +279,9 @@ export default function HeroScrollSection({
 
                     {/* VIEW PROJECT Button Badge */}
                     {isSelected && (
-                      <div className="inline-flex items-center gap-1.5 bg-white text-black px-3.5 py-1.5 text-xs sm:text-sm font-mono font-black uppercase tracking-wider rounded border border-black shadow-lg animate-fade-in">
+                      <div className="inline-flex items-center gap-1 sm:gap-1.5 bg-white text-black px-3 sm:px-3.5 py-1 sm:py-1.5 text-[10px] sm:text-sm font-mono font-black uppercase tracking-wider rounded border border-black shadow-lg animate-fade-in">
                         <span>VIEW PROJECT</span>
-                        <ArrowUpRight className="w-4 h-4" />
+                        <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </div>
                     )}
                   </div>
@@ -292,7 +292,7 @@ export default function HeroScrollSection({
         </div>
 
         {/* Initial 3-Column Hero Layout */}
-        <div className="relative z-20 w-full max-w-7xl px-6 sm:px-12 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-12 items-center pointer-events-none">
+        <div className="relative z-20 w-full max-w-7xl px-4 sm:px-10 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-12 items-center pointer-events-none">
           {/* Left Column: 3 separate lines - Hey / I'm / Shanshah */}
           <div
             ref={leftContentRef}
@@ -300,9 +300,9 @@ export default function HeroScrollSection({
           >
             <div className="relative">
               {/* Green Doodle Brush Overlay over "Hey" */}
-              <DoodleHeyOverlay className="absolute -top-7 -left-5 w-36 sm:w-48 h-auto z-20 transform -rotate-6" />
+              <DoodleHeyOverlay className="absolute -top-6 -left-4 w-32 sm:w-44 h-auto z-20 transform -rotate-6" />
 
-              <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-extrabold tracking-tighter text-black leading-[0.9] whitespace-nowrap">
+              <h1 className="text-3xl sm:text-5xl md:text-5xl lg:text-6xl font-extrabold tracking-tighter text-black leading-[0.9] whitespace-nowrap">
                 Hey <br />
                 I&apos;m <br />
                 Shanshah
@@ -311,17 +311,17 @@ export default function HeroScrollSection({
           </div>
 
           {/* Center Column Spacer */}
-          <div className="hidden md:block h-[500px]" />
+          <div className="hidden md:block h-[480px]" />
 
           {/* Right Column: Neon spiky doodle face & bio paragraph */}
           <div
             ref={rightContentRef}
-            className="flex flex-col items-start justify-center text-left max-w-sm ml-auto select-none pointer-events-auto"
+            className="flex flex-col items-start justify-center text-left max-w-sm ml-auto select-none pointer-events-auto hidden sm:flex"
           >
             {/* Neon Green Spiky Face */}
-            <DoodleFace className="w-16 h-16 sm:w-20 sm:h-20 mb-6 transform hover:scale-110 transition-transform duration-300" />
+            <DoodleFace className="w-14 h-14 sm:w-20 sm:h-20 mb-4 sm:mb-6 transform hover:scale-110 transition-transform duration-300" />
 
-            <p className="text-base sm:text-lg font-medium text-black/90 leading-relaxed tracking-tight">
+            <p className="text-sm sm:text-lg font-medium text-black/90 leading-relaxed tracking-tight">
               Director &amp; Creative Lead. Founder of{" "}
               <strong className="font-extrabold text-black">
                 ZHESHEE studio
@@ -336,7 +336,7 @@ export default function HeroScrollSection({
         {/* Bottom Scroll Indicator Badge */}
         <div
           ref={scrollIndicatorRef}
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-black/10 bg-white/80 backdrop-blur-md text-xs font-semibold text-gray-500 shadow-sm animate-pulse"
+          className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-black/10 bg-white/80 backdrop-blur-md text-[11px] font-semibold text-gray-500 shadow-sm animate-pulse"
         >
           <span className="w-2 h-2 rounded-full bg-[#00FF38] animate-ping" />
           <span>scroll</span>
