@@ -1,24 +1,22 @@
 import HeroScrollSection from "@/components/HeroScrollSection";
 import FeaturedProjectsSection from "@/components/FeaturedProjectsSection";
-import TextRevealSection from "@/components/TextRevealSection";
-import ExpandingFooterSection from "@/components/ExpandingFooterSection";
+import FooterSection from "@/components/FooterSection";
 import SmoothScroll from "@/components/SmoothScroll";
+import TextRevealSection from "@/components/TextRevealSection";
 
 export default function Home() {
   return (
     <SmoothScroll>
       <main className="w-full bg-[#080808] text-white min-h-screen">
-        {/* GSAP Pinned Hero & Scroll Video Section */}
+        {/* Simplified Hero Section */}
         <HeroScrollSection />
 
-        {/* 4 Epic Featured Projects Section with GSAP 3D Animations & Case Study Modals */}
+        {/* 4 Featured Project Cards in 1 Row on Desktop */}
         <FeaturedProjectsSection />
-
-        {/* Word-by-Word Blur Scroll Reveal Section */}
         <TextRevealSection />
 
-        {/* Expanding Black Pill Card -> Fullscreen Footer Section */}
-        <ExpandingFooterSection />
+        {/* Redesigned Full-Bleed Modern Footer */}
+        <FooterSection />
       </main>
     </SmoothScroll>
   );

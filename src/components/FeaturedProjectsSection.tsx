@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Play, X, Sparkles, Film, Eye } from "lucide-react";
+import { ArrowUpRight, Play, X, Sparkles, Film } from "lucide-react";
 import DoodleCGOverlay from "./DoodleCGOverlay";
 
 interface ProjectItem {
@@ -23,7 +23,7 @@ interface ProjectItem {
 const projectsData: ProjectItem[] = [
   {
     id: 1,
-    title: "Zheshee Studio — Cyber Realm",
+    title: "Zheshee — Cyber Realm",
     subtitle: "Futuristic 3D Cinematic Teaser",
     category: "3D & CG",
     tag: "CG / 3D WORLD",
@@ -36,7 +36,7 @@ const projectsData: ProjectItem[] = [
     video:
       "https://cdn.coverr.co/videos/coverr-futuristic-robot-3d-render-5384/1080p.mp4",
     stats: [
-      { label: "Render Time", value: "Realtime UE5" },
+      { label: "Render Engine", value: "Realtime UE5" },
       { label: "VFX Shots", value: "140+ Shots" },
       { label: "Awards", value: "FWA of the Day" },
     ],
@@ -48,7 +48,7 @@ const projectsData: ProjectItem[] = [
     category: "LIVE ACTION",
     tag: "LIVE ACTION + CG",
     year: "2025",
-    client: "META HUMAN STUDIOS",
+    client: "META HUMAN",
     description:
       "Next-generation digital human commercial direction for luxury tech brand, merging physical cameras with neural mesh rendering.",
     image:
@@ -63,12 +63,12 @@ const projectsData: ProjectItem[] = [
   },
   {
     id: 3,
-    title: "Billy Pause Fest — Title Opening",
+    title: "Billy Pause Fest",
     subtitle: "CGI Festival Keynote Sequence",
     category: "3D & CG",
     tag: "DIRECTION + VFX",
     year: "2025",
-    client: "PAUSE FESTIVAL",
+    client: "PAUSE FEST",
     description:
       "High-octane opening title film featuring 50+ custom 3D alien organisms, fluid simulations, and custom sound design by Zheshee audio studio.",
     image:
@@ -83,10 +83,10 @@ const projectsData: ProjectItem[] = [
   },
   {
     id: 4,
-    title: "Yandex Search — AI Future",
+    title: "Yandex Search — AI",
     subtitle: "Generative AI Brand Experience",
     category: "COMMERCIALS",
-    tag: "COMMERCIAL / CONCEPT",
+    tag: "COMMERCIAL",
     year: "2024",
     client: "YANDEX AI",
     description:
@@ -121,27 +121,24 @@ export default function FeaturedProjectsSection() {
 
     if (!section || cards.length === 0) return;
 
-    // Entrance animation using GSAP ScrollTrigger
+    // Snappy entrance animation
     gsap.fromTo(
       cards,
       {
         opacity: 0,
-        y: 100,
-        rotateX: 15,
-        scale: 0.95,
+        y: 60,
+        scale: 0.96,
       },
       {
         opacity: 1,
         y: 0,
-        rotateX: 0,
         scale: 1,
-        stagger: 0.18,
-        duration: 1.2,
+        stagger: 0.12,
+        duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: section,
-          start: "top 75%",
-          end: "top 25%",
+          start: "top 80%",
           toggleActions: "play none none reverse",
         },
       }
@@ -162,8 +159,8 @@ export default function FeaturedProjectsSection() {
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rotateX = ((y - centerY) / centerY) * -8;
-    const rotateY = ((x - centerX) / centerX) * 8;
+    const rotateX = ((y - centerY) / centerY) * -6;
+    const rotateY = ((x - centerX) / centerX) * 6;
 
     gsap.to(card, {
       rotateX: rotateX,
@@ -182,7 +179,7 @@ export default function FeaturedProjectsSection() {
     gsap.to(card, {
       rotateX: 0,
       rotateY: 0,
-      duration: 0.6,
+      duration: 0.5,
       ease: "power2.out",
     });
   };
@@ -196,43 +193,43 @@ export default function FeaturedProjectsSection() {
     <section
       ref={sectionRef}
       id="works"
-      className="relative z-30 bg-[#080808] text-white py-28 sm:py-36 px-6 sm:px-12 md:px-16 overflow-hidden select-none"
+      className="relative z-30 bg-[#080808] text-white py-24 sm:py-32 px-4 sm:px-8 md:px-12 overflow-hidden select-none"
     >
-      {/* Subtle Background Glow Spheres */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#00FF38]/10 rounded-full blur-[160px] pointer-events-none" />
+      {/* Background Radial Glow */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[#00FF38]/10 rounded-full blur-[180px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-[1400px] mx-auto relative z-10">
         {/* Header Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-10 mb-14 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-8 mb-10 gap-6">
           <div>
-            <div className="flex items-center gap-2 mb-3">
+            <div className="flex items-center gap-2 mb-2">
               <Sparkles className="w-4 h-4 text-[#00FF38]" />
-              <span className="text-[#00FF38] font-mono text-xs sm:text-sm tracking-widest uppercase font-bold">
+              <span className="text-[#00FF38] font-mono text-xs tracking-widest uppercase font-bold">
                 [ SELECTED DIRECTING &amp; CG WORKS ]
               </span>
             </div>
 
             <div className="relative inline-block">
-              <h2 className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tighter text-white">
+              <h2 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter text-white">
                 Featured Projects
               </h2>
-              <DoodleCGOverlay className="absolute -bottom-4 right-0 w-36 sm:w-48 h-auto pointer-events-none opacity-80" />
+              <DoodleCGOverlay className="absolute -bottom-3 right-0 w-32 sm:w-40 h-auto pointer-events-none opacity-80" />
             </div>
           </div>
 
-          <p className="text-gray-400 text-base sm:text-lg max-w-md leading-relaxed">
+          <p className="text-gray-400 text-sm sm:text-base max-w-md leading-relaxed">
             Commercials, CG characters, music videos, and experimental visual
             worlds created with Unreal Engine &amp; Cinema 4D.
           </p>
         </div>
 
         {/* Filter Bar */}
-        <div className="flex items-center gap-3 mb-12 overflow-x-auto pb-2 scrollbar-none">
+        <div className="flex items-center gap-2.5 mb-10 overflow-x-auto pb-2 scrollbar-none">
           {["ALL", "3D & CG", "LIVE ACTION", "COMMERCIALS"].map((filter) => (
             <button
               key={filter}
               onClick={() => setActiveFilter(filter)}
-              className={`px-5 py-2 rounded-full text-xs font-mono font-bold tracking-wider transition-all duration-300 ${
+              className={`px-4 py-2 rounded-full text-xs font-mono font-bold tracking-wider transition-all duration-300 ${
                 activeFilter === filter
                   ? "bg-[#00FF38] text-black shadow-lg shadow-[#00FF38]/20 scale-105"
                   : "bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-white/10"
@@ -243,10 +240,10 @@ export default function FeaturedProjectsSection() {
           ))}
         </div>
 
-        {/* 4 Epic Project Cards Grid (2x2) */}
+        {/* 4 Cards in 1 Row Grid Layout on Desktop */}
         <div
           ref={cardsContainerRef}
-          className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
         >
           {filteredProjects.map((project, index) => {
             const isHovered = hoveredCardId === project.id;
@@ -261,14 +258,14 @@ export default function FeaturedProjectsSection() {
                 onMouseEnter={() => setHoveredCardId(project.id)}
                 onMouseLeave={() => handleMouseLeave(index)}
                 onClick={() => setSelectedModalProject(project)}
-                className="group cursor-pointer relative flex flex-col justify-between bg-zinc-950/80 border border-white/10 hover:border-[#00FF38]/50 rounded-[2.5rem] p-6 sm:p-8 transition-all duration-500 hover:shadow-2xl hover:shadow-[#00FF38]/10"
+                className="group cursor-pointer relative flex flex-col justify-between bg-zinc-950/90 border border-white/10 hover:border-[#00FF38]/60 rounded-[2rem] p-4 sm:p-5 transition-all duration-500 hover:shadow-2xl hover:shadow-[#00FF38]/15 transform-gpu"
                 style={{ transformStyle: "preserve-3d" }}
               >
-                {/* Neon Glow Hover Border Accent */}
-                <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-tr from-[#00FF38]/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                {/* Glow Overlay */}
+                <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-tr from-[#00FF38]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                 {/* Card Media Preview Container */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2rem] bg-zinc-900 mb-6 group-hover:shadow-2xl transition-all">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] bg-zinc-900 mb-4 group-hover:shadow-2xl transition-all">
                   {/* Base Image */}
                   <img
                     src={project.image}
@@ -278,7 +275,7 @@ export default function FeaturedProjectsSection() {
                     }`}
                   />
 
-                  {/* Hover Video Preview Loop */}
+                  {/* Video Preview Loop on Hover */}
                   {isHovered && (
                     <video
                       autoPlay
@@ -291,41 +288,47 @@ export default function FeaturedProjectsSection() {
                     </video>
                   )}
 
-                  {/* Dark Vignette Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-20" />
+                  {/* Gradient Vignette */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent z-20" />
 
-                  {/* Category Tag Badge (Top Right) */}
-                  <div className="absolute top-4 right-4 z-30">
-                    <span className="px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider bg-black/70 backdrop-blur-md text-[#00FF38] border border-[#00FF38]/40 shadow-md">
+                  {/* Tag Badge */}
+                  <div className="absolute top-3 right-3 z-30">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider bg-black/80 backdrop-blur-md text-[#00FF38] border border-[#00FF38]/40 shadow-md">
                       {project.tag}
                     </span>
                   </div>
 
-                  {/* Floating Action Button (Center on Hover) */}
+                  {/* Action Play Button Overlay */}
                   <div className="absolute inset-0 z-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:scale-105">
-                    <div className="flex items-center gap-2 bg-[#00FF38] text-black px-6 py-3 rounded-full font-extrabold text-sm tracking-wide shadow-2xl">
-                      <Play className="w-4 h-4 fill-black" />
-                      <span>EXPLORE CASE STUDY</span>
-                      <ArrowUpRight className="w-4 h-4" />
+                    <div className="flex items-center gap-1.5 bg-[#00FF38] text-black px-4 py-2 rounded-full font-extrabold text-xs tracking-wide shadow-2xl">
+                      <Play className="w-3.5 h-3.5 fill-black" />
+                      <span>CASE STUDY</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </div>
+                  </div>
+
+                  {/* Bottom Quick Title on Image */}
+                  <div className="absolute bottom-3 left-3 right-3 z-30 flex items-center justify-between text-white">
+                    <span className="text-[10px] font-mono font-semibold text-gray-300 uppercase tracking-wider">
+                      {project.client}
+                    </span>
+                    <span className="text-[10px] font-mono font-bold text-[#00FF38]">
+                      {project.year}
+                    </span>
                   </div>
                 </div>
 
-                {/* Card Title & Info */}
-                <div className="relative z-30 flex flex-col gap-2">
+                {/* Card Meta Content */}
+                <div className="relative z-30 flex flex-col gap-1.5 px-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-semibold text-gray-500 uppercase tracking-widest">
-                      {project.client} &bull; {project.year}
-                    </span>
-                    <ArrowUpRight className="w-5 h-5 text-gray-500 group-hover:text-[#00FF38] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                    <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-white group-hover:text-[#00FF38] transition-colors leading-tight line-clamp-1">
+                      {project.title}
+                    </h3>
+                    <ArrowUpRight className="w-4 h-4 text-gray-500 group-hover:text-[#00FF38] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-1" />
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white group-hover:text-[#00FF38] transition-colors">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-sm text-gray-400 line-clamp-2 leading-relaxed">
-                    {project.description}
+                  <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed font-normal">
+                    {project.subtitle}
                   </p>
                 </div>
               </div>
@@ -336,12 +339,12 @@ export default function FeaturedProjectsSection() {
 
       {/* Case Study Modal Popup */}
       {selectedModalProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/90 backdrop-blur-xl animate-fade-in">
-          <div className="relative w-full max-w-5xl bg-zinc-950 border border-white/15 rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
-            {/* Modal Header Bar */}
-            <div className="flex items-center justify-between p-6 border-b border-white/10 bg-zinc-900/60">
-              <div className="flex items-center gap-3">
-                <Film className="w-5 h-5 text-[#00FF38]" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-xl animate-fade-in">
+          <div className="relative w-full max-w-4xl bg-zinc-950 border border-white/15 rounded-[2rem] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            {/* Header */}
+            <div className="flex items-center justify-between p-5 border-b border-white/10 bg-zinc-900/70">
+              <div className="flex items-center gap-2.5">
+                <Film className="w-4 h-4 text-[#00FF38]" />
                 <span className="text-xs font-mono font-bold tracking-widest text-[#00FF38] uppercase">
                   {selectedModalProject.tag} &bull; {selectedModalProject.year}
                 </span>
@@ -349,16 +352,15 @@ export default function FeaturedProjectsSection() {
 
               <button
                 onClick={() => setSelectedModalProject(null)}
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Modal Content Scroll Area */}
-            <div className="p-6 sm:p-10 overflow-y-auto space-y-8">
-              {/* Big Video Banner */}
-              <div className="relative aspect-[16/9] w-full rounded-[2rem] overflow-hidden bg-black shadow-2xl">
+            {/* Content Body */}
+            <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+              <div className="relative aspect-[16/9] w-full rounded-[1.5rem] overflow-hidden bg-black shadow-2xl">
                 <video
                   autoPlay
                   loop
@@ -370,27 +372,25 @@ export default function FeaturedProjectsSection() {
                 </video>
               </div>
 
-              {/* Title & Description */}
               <div>
-                <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white mb-3">
+                <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-white mb-2">
                   {selectedModalProject.title}
                 </h2>
-                <p className="text-gray-300 text-lg leading-relaxed">
+                <p className="text-gray-300 text-base leading-relaxed">
                   {selectedModalProject.description}
                 </p>
               </div>
 
-              {/* Stats Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/10">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-white/10">
                 {selectedModalProject.stats.map((st, i) => (
                   <div
                     key={i}
-                    className="p-4 rounded-2xl bg-zinc-900/70 border border-white/5"
+                    className="p-3.5 rounded-xl bg-zinc-900/80 border border-white/5"
                   >
-                    <span className="text-xs font-mono text-gray-500 uppercase block mb-1">
+                    <span className="text-[10px] font-mono text-gray-400 uppercase block mb-1">
                       {st.label}
                     </span>
-                    <span className="text-xl font-bold text-[#00FF38]">
+                    <span className="text-base font-bold text-[#00FF38]">
                       {st.value}
                     </span>
                   </div>
@@ -403,3 +403,4 @@ export default function FeaturedProjectsSection() {
     </section>
   );
 }
+
